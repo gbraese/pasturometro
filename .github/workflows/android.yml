@@ -15,9 +15,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Pasturometro-Android.apk
+      - run: gradle assembleRelease --no-daemon
+      - name: Preparar APK sin firma
+        run: |
+          BT="$(dirname "$(dirname "$(find "$ANDROID_HOME/build-tools" -path '*/lib/apksigner.jar' | sort -V | tail -1)")")"
+          "$BT/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk Pasturometro-unsigned.apk
+          "$BT/zipalign" -c -P 16 -v 4 Pasturometro-unsigned.apk
+          cp "$BT/lib/apksigner.jar" apksigner.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: Pasturometro-Android
-          path: Pasturometro-Android.apk
+          name: Pasturometro-Android-unsigned
+          path: |
+            Pasturometro-unsigned.apk
+            apksigner.jar

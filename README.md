@@ -1,4 +1,5 @@
-# Pasturómetro Android — 3.0 beta (fuentes)
-Proyecto Android nativo Java, sin WebView ni navegación web. No requiere Internet para operar.
-Android 8 o posterior, target Android 15. Para compilar: JDK 17, SDK Android 35, Gradle 8.9; comando gradle assembleDebug. GitHub Actions incluido para compilar en un repositorio independiente.
-La medición por cámara es experimental y requiere comprobar la calibración física con el plato impreso. La ubicación depende de permisos y disponibilidad de GPS. Se implementa mapa local de coordenadas, no imágenes satelitales. Los datos no se sincronizan con la web ni Chacra. El código no se ha compilado ni probado aún en un dispositivo Android.
+# Pasturómetro Android — 3.1 beta
+Android nativo Java, sin WebView, Android 8 o posterior. Uso de campo offline; Internet solo para consultar y descargar actualizaciones.
+Menú inferior con cinco accesos compactos. En Más: Plan, Informes, Ajustes.
+Actualizaciones: la aplicación consulta actualizacion.json en la rama descargas-beta al abrirse o desde Ajustes, muestra las novedades y pide consentimiento. Publicar únicamente APK firmados con la clave permanente, actualizar versionCode y publicar el manifiesto al mismo tiempo. No publicar credenciales ni claves. La primera beta tenía otra firma y se conserva instalada por separado.
+La medición por cámara sigue siendo experimental; requiere calibración física con el plato. El mapa es local, no satelital. Sin sincronización con Chacra.

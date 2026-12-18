@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
  JSONArray arr(JSONObject x,String key){JSONArray a=x.optJSONArray(key);if(a==null){a=new JSONArray();put(x,key,a);}return a;}
  void load(){try{state=new JSONObject(prefs.getString("state","{}"));}catch(Exception e){state=new JSONObject();}plots=arr(state,"plots");records=arr(state,"records");plans=arr(state,"plans");zero=readCal("zero");second=readCal("second");calMm=state.optDouble("calMm",100);}
  double[] readCal(String k){double[] d=new double[4];JSONArray a=state.optJSONArray(k);if(a!=null)for(int i=0;i<4;i++)d[i]=a.optDouble(i,0);return d;}
- void saveCal(String k,double[] x){JSONArray a=new JSONArray();for(double d:x)a.put(d);put(state,k,a);save();}
+ void saveCal(String k,double[] x){JSONArray a=new JSONArray();for(double d:x)a.put((Object)Double.valueOf(d));put(state,k,a);save();}
  void save(){if(!prefs.edit().putString("state",state.toString()).commit())toast("No se pudo guardar.");}
  String farm(){return state.optString("farm","Mi establecimiento");} String date(){return new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date());}
  String num(double x){if(!Double.isFinite(x))return "—";NumberFormat f=NumberFormat.getNumberInstance(new Locale("es","AR"));f.setMaximumFractionDigits(1);return f.format(x);}
